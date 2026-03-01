@@ -1,0 +1,12 @@
+RewriteEngine On
+
+# 1. Check for .html files and rewrite SILENTLY (no R=301)
+# This allows 'about' to load 'about.html' without changing the URL
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteCond %{REQUEST_FILENAME}.html -f
+RewriteRule ^(.*)$ $1.html [L]
+
+# 2. Specifically for 'index' - if someone accesses 'index', show 'index.html'
+# But DO NOT redirect to '/' because it breaks in local subfolders like Laragon
+RewriteRule ^index$ index.html [L]
